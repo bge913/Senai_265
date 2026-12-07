@@ -1,4 +1,4 @@
-from PySide6.QtWidgets import QApplication, QMainWindow, QWidget
+from PySide6.QtWidgets import QApplication, QListWidget, QMainWindow, QWidget
 from PySide6.QtWidgets import QVBoxLayout, QLineEdit, QPushButton, QLabel
 
 class TelaCadastro(QMainWindow): # 1. Herança da classe QMainWindow
@@ -14,6 +14,9 @@ class TelaCadastro(QMainWindow): # 1. Herança da classe QMainWindow
         self.botao_salvar = QPushButton("Cadastrar Aluno")
         self.rotulo_status = QLabel("Aguardando cadastro...")
 
+        # Novo: widget de lista
+        self.lista_alunos = QListWidget()
+
         # 4. Sinal clicked conectado ao método (slot) da própria instância
         self.botao_salvar.clicked.connect(self.salvar_aluno)
 
@@ -23,6 +26,7 @@ class TelaCadastro(QMainWindow): # 1. Herança da classe QMainWindow
         layout.addWidget(self.entrada_nome)
         layout.addWidget(self.botao_salvar)
         layout.addWidget(self.rotulo_status)
+        layout.addWidget(self.lista_alunos)
         self.setCentralWidget(container)
 
     def salvar_aluno(self): # 5. Método que recebe self da janelas
@@ -31,6 +35,7 @@ class TelaCadastro(QMainWindow): # 1. Herança da classe QMainWindow
             self.alunos.append(nome) # Salva no estado do objeto
             self.rotulo_status.setText(f"Aluno {nome} cadastrado! Total: {len(self.alunos)}")
             self.entrada_nome.clear() # Limpa a entrada de texto
+            self.lista_alunos.addItem(nome) # Adiciona o aluno à lista
 
 app = QApplication([])
 janela = TelaCadastro() 
